@@ -1,0 +1,54 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 0,
+    "appName": "__NAME__",
+    "appType": "watchface",
+    "version": {
+      "code": 1,
+      "name": "1.0.0"
+    },
+    "vender": "personal",
+    "description": "__DESCRIPTION__",
+    "icon": "images/preview.png"
+  },
+  "permissions": [],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "2.0",
+      "target": "2.0",
+      "minVersion": "2.0"
+    }
+  },
+  "targets": {
+    "__TARGET__": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 1
+        }
+      },
+      "platforms": [
+        {
+          "st": "r"
+        }
+      ],
+      "designWidth": __SCREEN__
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "__NAME_EN__"
+    },
+    "zh-CN": {
+      "appName": "__NAME_SC__"
+    },
+    "zh-TW": {
+      "appName": "__NAME_TC__"
+    }
+  },
+  "defaultLanguage": "en-US",
+  "debug": false
+}

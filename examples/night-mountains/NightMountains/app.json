@@ -1,0 +1,54 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 0,
+    "appName": "Night Mountains",
+    "appType": "watchface",
+    "version": {
+      "code": 1,
+      "name": "1.0.0"
+    },
+    "vender": "personal",
+    "description": "Night Mountains watch face for Amazfit Active 2 (example of the zepp-watchface skill)",
+    "icon": "images/preview.png"
+  },
+  "permissions": [],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "2.0",
+      "target": "2.0",
+      "minVersion": "2.0"
+    }
+  },
+  "targets": {
+    "active2": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 1
+        }
+      },
+      "platforms": [
+        {
+          "st": "r"
+        }
+      ],
+      "designWidth": 466
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Night Mountains"
+    },
+    "zh-CN": {
+      "appName": "雪山之夜"
+    },
+    "zh-TW": {
+      "appName": "雪山之夜"
+    }
+  },
+  "defaultLanguage": "en-US",
+  "debug": false
+}

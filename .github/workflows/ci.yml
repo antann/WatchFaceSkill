@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -v
+      - run: node --check skills/zepp-watchface/templates/watchface/index.js
+      - run: node --check skills/zepp-watchface/templates/app.js
+      - name: Example with bundled fonts only
+        shell: bash
+        env:
+          ZEPP_WATCHFACE_NO_SYSTEM_FONTS: "1"
+        run: |
+          cp -r examples/night-mountains "$RUNNER_TEMP/example"
+          python skills/zepp-watchface/generator/watchface_generator.py --config "$RUNNER_TEMP/example/night_mountains.py" --variant panels
+          node skills/zepp-watchface/scripts/smoke_test.mjs "$RUNNER_TEMP/example/NightMountains"
+      - run: python tools/package_skill.py
+
+  zeus-build:
+    # Builds the example with the real zeus-cli. Non-blocking: an npm or Zeus outage must not
+    # fail the repository.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: bash skills/zepp-watchface/scripts/build.sh examples/night-mountains/NightMountains "$RUNNER_TEMP/zeus"
