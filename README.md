@@ -37,7 +37,8 @@ supported yet.
 ## Requirements
 
 - Python 3.9+ with `pip install pillow numpy`
-- Node.js 18+ (smoke test and build) and, to install on a watch, `npm install -g @zeppos/zeus-cli`
+- Node.js 22+ for zeus-cli (build, install on a watch: `npm install -g @zeppos/zeus-cli`); the smoke
+  test alone runs on Node 18+
 - The Zepp app on your phone with Developer Mode, and a Zepp developer account to publish
 
 ## Install the skill

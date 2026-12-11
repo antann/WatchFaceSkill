@@ -19,6 +19,10 @@ mkdir -p "$WORK"
 WORK="$(cd "$WORK" && pwd)"
 ZEUS="$WORK/zeus/node_modules/.bin/zeus"
 
+if [ "$(node -p 'parseInt(process.versions.node)')" -lt 22 ]; then
+  echo "== zeus-cli needs Node 22 or newer (found $(node -v))"; exit 1
+fi
+
 if [ ! -x "$ZEUS" ] && [ ! -f "$ZEUS.cmd" ]; then
   echo "== installing @zeppos/zeus-cli in $WORK/zeus (a few minutes)"
   npm install --prefix "$WORK/zeus" --cache "$WORK/npmcache" --no-audit --no-fund @zeppos/zeus-cli >"$WORK/zeus_install.log" 2>&1 \

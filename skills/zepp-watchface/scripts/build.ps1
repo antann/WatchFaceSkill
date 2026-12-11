@@ -16,6 +16,9 @@ $WorkDir = (Resolve-Path $WorkDir).Path
 $Name = Split-Path $Project -Leaf
 $Zeus = Join-Path $WorkDir 'zeus\node_modules\.bin\zeus.cmd'
 
+$NodeMajor = [int](& node -p 'parseInt(process.versions.node)')
+if ($NodeMajor -lt 22) { Write-Output "== zeus-cli needs Node 22 or newer (found $(& node -v))"; exit 1 }
+
 if (-not (Test-Path $Zeus)) {
     Write-Output "== installing @zeppos/zeus-cli in $WorkDir\zeus (a few minutes)"
     # Windows PowerShell 5.1 turns every stderr line of a redirected native command into an

@@ -10,7 +10,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-Node ≥ 18 is needed for the smoke-test tests (they are skipped without it).
+Node ≥ 18 is needed for the smoke-test tests (they are skipped without it); zeus-cli needs Node ≥ 22.
 
 ## Rules
 

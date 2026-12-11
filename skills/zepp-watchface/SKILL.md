@@ -20,7 +20,7 @@ Every change follows the same loop:
 
 Paths below are relative to this skill folder (`<skill>`). Run Python without `-I` if Pillow is
 installed in the user site. Requirements: Python ≥ 3.9 with `pillow` and `numpy`; Node ≥ 18 for
-the smoke test and the build.
+the smoke test, Node ≥ 22 for zeus-cli (build, install).
 
 ## Map
 
@@ -175,6 +175,7 @@ When the user publishes, they may ask for:
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | `appId is invalid, please confirm it` | `appId: 0` in app.json | set the Console id; `build.sh` uses a temporary id for test builds |
+| `Cannot find module 'zeppos-app-utils'` | zeus-cli on Node < 22 | install Node 22 or newer |
 | `EPERM ... npm-cache` | sandbox / restricted npm | `scripts/build.sh` or `build.ps1`; the user runs zeus in a normal terminal |
 | `Unexpected token '﻿' ... is not valid JSON` | app.json saved with a UTF-8 BOM | save it as UTF-8 without BOM |
 | `No module named PIL` | `python -I` or another Python | `pip install pillow numpy` for that Python; run without `-I` |
